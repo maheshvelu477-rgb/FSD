@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Switch statement</h1>
+    <h2>Enter a Number (1-7) to find the day</h2>
+    <input type="number" id="dayInput" min="1" max="7" placeholder="Enter a number 1-7">
+    <p id="result"></p>
+
+    <script>
+        const input=document.getElementById('dayInput');
+        const result=document.getElementById('result');
+
+        input.addEventListener('input',()=>{
+            let value=input.value.trim();
+            if(value === ""){
+                result.textContent="";
+                return;
+            }
+
+            let dayNumber = parseInt(value);
+            let dayName;
+            switch(dayNumber){
+                case 1:
+                    dayName="Monday"
+                    break;
+                case 2:
+                    dayName="Tuesday"
+                    break;
+                case 3:
+                    dayName="Wednesday"
+                    break;
+                case 4:
+                    dayName="Thursday"
+                    break;
+                case 5:
+                    dayName="Friday"
+                    break;
+                case 6:
+                    dayName="Saturday"
+                    break;
+                case 7:
+                    dayName="Sunday"
+                    break;
+                case 8:
+                    dayName="Please enter valid number"
+                    break;                        
+                        
+            }
+            result.textContent=dayName;
+        })
+    </script>
+</body>
+</html>

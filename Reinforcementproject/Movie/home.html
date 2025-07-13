@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Moviestan - Home</title>
+
+  <!-- Font Awesome v4.7 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: rgba(38, 53, 109, 0.98);
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0 40px 50px;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(0,0,0,0.5);
+    }
+    .navbar-brand { color: #66fcf1 !important; font-weight: bold; }
+    .nav-link { color: white !important; }
+    .search input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid thistle;
+      outline: none;
+      color: white;
+      margin-left: 8px;
+    }
+    .search input::placeholder { color: rgba(128,128,128,0.7); }
+    .carousel-item img {
+      object-fit: cover;
+      height: 100vh;
+      box-shadow: 0px 15px 40px rgba(5,5,5,0.9);
+    }
+    .carousel-item .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(to top right, rgba(0,0,0,0.88) 30%, rgba(0,0,0,0.2) 70%);
+    }
+    .hero-content {
+      position: absolute;
+      bottom: 30px;
+      left: 40px;
+      max-width: 600px;
+      margin-left: 200px;
+    }
+    .hero-content h1 { font-size: 3rem; }
+    .badge { margin-right: 8px; }
+    .fa-bell { position: relative; margin-left: 15px; }
+    .fa-bell .badge { position: absolute; top: -8px; right: -10px; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark px-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">MOVIESTAN</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navCollapse">
+      <ul class="navbar-nav me-auto ms-5">
+        <li class="nav-item ms-3"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item ms-3"><a class="nav-link" href="#">TV Shows</a></li>
+        <li class="nav-item ms-3"><a class="nav-link" href="#">Movies</a></li>
+        <li class="nav-item ms-3"><a class="nav-link" href="#">My List</a></li>
+        <li class="nav-item ms-3"><a class="nav-link" href="#">Series</a></li>
+        <li class="nav-item ms-3"><a class="nav-link" href="#">Blog</a></li>
+      </ul>
+      <div class="d-flex align-items-center search">
+        <i class="fa fa-search text-secondary"></i>
+        <input type="text" placeholder="Search for Movies...">
+        <i class="fa fa-bell fa-lg text-light">
+          <span class="badge rounded-pill bg-danger">3</span>
+        </i>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Carousel -->
+<div id="movieCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+  <div class="carousel-inner">
+    <!-- The Ring -->
+    <div class="carousel-item active">
+      <div class="overlay"></div>
+      <img src="https://i.pinimg.com/1200x/30/a8/69/30a869caec21e02ececefc9356ff57b8.jpg" class="d-block w-100" alt="The Ring">
+      <div class="hero-content">
+        <h1>The Ring</h1>
+        <p><i class="fa fa-star"></i> IMDB: 7.4 &nbsp; <i class="fa fa-clock-o"></i> DURATION: 1H 58M &nbsp; <i class="fa fa-calendar"></i> YEAR: 2020</p>
+        <span class="badge bg-secondary">Crime</span><span class="badge bg-secondary">Drama</span><span class="badge bg-secondary">Mystery</span>
+        <div class="mt-3">
+          <button class="btn btn-outline-light me-2 watch-trailer-btn" data-movie-id="15189">▶ Watch Trailer</button>
+          <button class="btn btn-outline-info">+ Add to List</button>
+        </div>
+      </div>
+    </div>
+    <!-- Eleven -->
+    <div class="carousel-item">
+      <div class="overlay"></div>
+      <img src="https://img.airtel.tv/unsafe/fit-in/1600x0/filters:format(webp)/https://xstreamcp-assets-msp.streamready.in/assets/LIONSGATEPLAY/MOVIE/6853ebfe8cb6523d6425a90f/images/LANDSCAPE_169/ELEVENY2025MTA-airtel-cover-poster-1923X1082.jpg" class="d-block w-100" alt="Eleven">
+      <div class="hero-content">
+        <h1>Eleven</h1>
+        <p><i class="fa fa-star"></i> IMDB: 7.4 &nbsp; <i class="fa fa-clock-o"></i> DURATION: 1H 58M &nbsp; <i class="fa fa-calendar"></i> YEAR: 2020</p>
+        <span class="badge bg-secondary">Crime</span><span class="badge bg-secondary">Drama</span><span class="badge bg-secondary">Mystery</span>
+        <div class="mt-3">
+          <button class="btn btn-outline-light me-2 watch-trailer-btn" data-movie-id="1309643">▶ Watch Trailer</button>
+          <button class="btn btn-outline-info">+ Add to List</button>
+        </div>
+      </div>
+    </div>
+    <!-- Avatar -->
+    <div class="carousel-item">
+      <div class="overlay"></div>
+      <img src="https://i.pinimg.com/1200x/71/6a/37/716a3762af41807618c7f02cda9d6d9b.jpg" class="d-block w-100" alt="Avatar">
+      <div class="hero-content">
+        <h1>Avatar</h1>
+        <p><i class="fa fa-star"></i> IMDB: 7.4 &nbsp; <i class="fa fa-clock-o"></i> DURATION: 1H 58M &nbsp; <i class="fa fa-calendar"></i> YEAR: 2020</p>
+        <span class="badge bg-secondary">Crime</span><span class="badge bg-secondary">Drama</span><span class="badge bg-secondary">Mystery</span>
+        <div class="mt-3">
+          <button class="btn btn-outline-light me-2 watch-trailer-btn" data-movie-id="19995">▶ Watch Trailer</button>
+          <button class="btn btn-outline-info">+ Add to List</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#movieCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#movieCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- Modal for Trailer -->
+<div class="modal fade" id="trailerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-dark">
+      <div class="modal-body p-0">
+        <iframe id="trailerFrame" width="100%" height="400" frameborder="0"
+          allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const apiKey = 'e095a32438bac8a822784d1e3ebf58d4';
+
+  document.querySelectorAll('.watch-trailer-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const movieId = btn.dataset.movieId;
+      const url = `https://api.themoviedb.org/3/movie/${movieId}/videos?api_key=${apiKey}`;
+      btn.innerText = 'Loading…';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        console.log(data.results);
+        const trailer = data.results.find(v => v.type === 'Trailer' && v.site === 'YouTube');
+
+        if (trailer && trailer.key) {
+          const embed = `https://www.youtube.com/embed/${trailer.key}?autoplay=1`;
+          document.getElementById('trailerFrame').src = embed;
+          new bootstrap.Modal(document.getElementById('trailerModal')).show();
+        } else {
+          alert('No trailer available');
+        }
+      } catch (e) {
+        console.error('Trailer fetch error:', e);
+        alert('Failed to load trailer');
+      } finally {
+        btn.innerText = '▶ Watch Trailer';
+        btn.disabled = false;
+      }
+    });
+  });
+
+  document.getElementById('trailerModal').addEventListener('hidden.bs.modal', () => {
+    document.getElementById('trailerFrame').src = '';
+  });
+</script>
+</body>
+</html>
