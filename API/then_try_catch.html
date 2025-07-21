@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Superman Poster</title>
+</head>
+<body>
+
+  <h2>Superman Movie Poster</h2>
+  <div id="poster"></div>
+
+  <script>
+    async function fetchSupermanPoster() {
+      try {
+        const response = await fetch("e095a32438bac8a822784d1e3ebf58d4");
+        const data = await response.json();
+
+        // Find the Superman movie
+        const superman = data.results.find(movie => movie.title === "Superman");
+
+        if (superman && superman.poster_path) {
+          const img = document.createElement("img");
+          img.src = "https://image.tmdb.org/t/p/w300" + superman.poster_path;
+          img.alt = superman.title;
+          img.style.border = "2px solid #000";
+          img.style.margin = "10px";
+
+          document.getElementById("poster").appendChild(img);
+        } else {
+          document.getElementById("poster").innerText = "Superman movie not found.";
+        }
+
+      } catch (error) {
+        console.error("Error fetching movie data:", error);
+        document.getElementById("poster").innerText = "Failed to load poster.";
+      }
+    }
+
+    fetchSupermanPoster();
+  </script>
+
+</body>
+</html>

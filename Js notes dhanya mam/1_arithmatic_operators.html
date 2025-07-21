@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmatic Operations</title>
+</head>
+<body>
+    <script>
+        // '+' operator
+        let x=2;
+        let y=9;
+        let z=x+y;
+        console.log("Sum is " + z); //Console.log  we can see the output in inspect page
+
+        // '-' operator
+        let x1=parseInt(prompt("enter a first number")); // Prompt : we can put input value. it's like a alert message
+        let y1=parseInt(prompt("enter a second number")); // ParseInt : it conver the input value(String) to number 
+        let z1=x1-y1;
+        let z2=x1*y1;
+        let z3=x1/y1;
+        let z4=x1%y1;
+        let z5=x1**y1;
+        document.write("Subtract num is" +' '+ z1 +'<br>' + 
+                       "Multiple is "+' '+ z2 + '<br>'+
+                       "Divide num is " + ' '+ z3 + '<br>'+
+                       "The remainder num is "+' ' + z4 +'<br>' +
+                       "Exponent of the numbers"+' ' + z5 + '<br>'
+                    );  // Document.write is used to display the output in webpage 
+        
+        // Find a area of Rectangle
+        let length=parseInt(prompt("Enter a length"));
+        let breadth=parseInt(prompt("Enter a breadth"));
+        let radius=parseInt(prompt("Enter a radius number of circle to find area of circle"));
+        document.write("Area of Rectable is " + length * breadth +' '+'<br>'+
+                        "Perimeter of a rectangle is " + 2*(length+breadth)+' ' +'<br>' +
+                        "Area of Circle" + 2*3.14*radius + ' '+'<br>'+
+                        "Perimeter of a Circle" + 2*3.14*radius**2 +' '+'<br>'  
+        )
+
+        // Swap two numbers
+        var num=20;
+        var num1=23;
+        
+        var temp=num; // num=20 value is assigned to temp
+        var  num=num1; // now I swap the number to num
+        var num1=temp; // then assign the swap num to num1
+        console.log("num", num);
+        console.log("num1",num1);
+
+     </script>
+</body>
+</html>
