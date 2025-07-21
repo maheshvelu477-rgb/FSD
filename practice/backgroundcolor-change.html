@@ -1,0 +1,41 @@
+backgroungcolor change
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>backgroundColor change</title>
+    <style>
+        #background{
+            height: 400px;
+            width: 400px;
+            border: 2px solid black;
+            margin: auto;
+        }
+        #red, #blue{
+            text-align: center;
+           }
+    </style>
+</head>
+<body>
+    <div id="background"></div>
+
+    <button id="red" type="submit" onclick="changered()">Red</button>
+    <button id="blue" type="submit" onclick="changeblue()">Blue</button>
+
+ 
+
+    <script>
+        function changered(){
+            document.getElementById("background").style.backgroundColor="red";
+        }
+        function changeblue(){
+            document.getElementById("background").style.backgroundColor="blue";
+        }
+
+    </script>
+
+    
+</body>
+</html>

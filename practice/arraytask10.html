@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArrayTask</title>
+</head>
+<body>
+
+
+<!-- 1. Print Array Elements-->
+    <button type="submit" onclick="array()">Array Elements</button>
+    <p id="main"></p>
+    <p type="submit" id="array" onclick="element()"></p>
+    <p id="eachelement"><p>
+    <script>
+        // Write a program to print each element of an array
+        // assign value
+        let num=[10, 20, 30, 40, 50, 60, 70, 80, 90, 100]         
+        let number_of_time=0;        
+        // call the function for button
+          function array(){
+            // to show the array list and button to view the each elements
+            document.getElementById('main').innerHTML=num;
+            document.getElementById('array').innerHTML=`<button>Print each Element of an Array</button>`;
+         }          
+        function element(){       
+            const output= document.getElementById('eachelement');
+            let result="";
+            for(let i=0; i<=number_of_time; i++){
+            if(num[i]){
+                 result += num[i]+"<br>"; 
+                  }                              
+           }
+           if(number_of_time === num.length-1){
+            result +="all items are shown in the array"
+           }
+           if(number_of_time <= num.length-1){
+            number_of_time++;
+           }     
+           output.innerHTML=result;                     
+        }           
+    </script>
+
+      
+
+ <!-- 2. Find Length of Array -->
+
+ <button type="submit"  onclick="arraylength()">Array Length</button>
+     <p id="lenarray"></p>
+     <p type="submit" id="lenbutton" onclick="lenclick()"></p>
+     <p id="showlen"></p>
+
+    <script>
+     let arr=[10,20,30,40,50,60,70,80,90,100]
+
+     function arraylength(){
+        // document.getElementById('lenbutton');
+        document.getElementById('lenarray').innerHTML=arr;
+        document.getElementById('lenbutton').innerHTML=`<button>Length`;
+        
+     }
+     function lenclick(){
+        document.getElementById('showlen').innerHTML=arr.length
+
+     }
+    </script>
+
+<!----3. Access the First and last Elements-->
+<button type="submit" onclick="findPosition()">First and Last Element</button>
+<p id="position"></p>
+<p id="first" onclick="first()"></p>
+<p id="second" onclick="second()"></p>
+
+
+
+<script>
+       let number=[20,50,60,30,20,100]
+   
+       function findPosition(){
+ 
+          document.getElementById('position').innerHTML=number;
+          document.getElementById('first').innerHTML="<button>'first position'";
+          document.getElementById('second').innerHTML="<button>'second position'";
+          }
+ 
+          function first(){ 
+          for(let i=0; i<=number.length; i++){
+            if(i==0){
+                document.getElementById('first').innerHTML=number[i];
+               } 
+            }          
+          }
+
+          function second(){
+            for(let i=0; i<=number.length; i++){
+            if(i=== number.length-1){
+                document.getElementById('second').innerHTML=number[i];
+            }
+            }
+        }
+</script>
+ 
+<!-- 4. Sum of array Elements-->
+<button type="submit" onclick="sum()">Sum of Array</button>
+<p id="arraylist"></p>
+<p id="sum" onclick="sumof()"></p>
+
+<script>
+    let numbers=[10,20,30,40,50]
+    function sum(){
+            document.getElementById('arraylist').innerHTML=numbers;
+            document.getElementById('sum').innerHTML=`<button>Sum of array list`;
+            }
+
+    function sumof()  {          
+        let sum=0;
+        for(let i=0; i<=numbers.length; i++){
+            if(numbers[i]){
+                 sum= sum + numbers[i];
+                 document.getElementById('sum').innerHTML=sum;
+            }
+
+        }
+
+    }
+</script>
+
+<!--- 5. FInd a Maximum Element-->
+
+<button type="submit" onclick="maximum()">Find a Maximum Element</button>
+<p id="maxarr"></p>
+<p id="maxshow" onclick="maxshow()"></p>
+    
+<script>
+    let arr1=[10,300,400,20,500,21,2];
+    let max=arr1[0];
+
+    function maximum(){
+        document.getElementById('maxarr').innerHTML=arr1;
+        document.getElementById('maxshow').innerHTML=`<button>Maximum element of an Array`;
+
+    }
+    function maxshow(){
+       for(let i=1; i<arr1.length; i++){
+        if(arr1[i]>max){
+            max=arr1[i];
+              document.getElementById('maxshow').innerHTML=max;
+
+        }
+        
+       }
+     }
+</script>
+
+<!--  6. Find a minimum Element-->
+  <button type="submit" onclick="minimum()">Find a  Minimum Element</button>
+<p id="minarr"></p>
+<p id="minshow" onclick="minshow()"></p>
+
+<script>
+    let arr2=[30,400,200,9,2,1,100]
+    let min=arr2[0];
+
+    function minimum(){
+        document.getElementById('minarr').innerHTML=arr2;
+        document.getElementById('minshow').innerHTML=`<button>Minimum element of an Array`;
+    }
+    function minshow(){
+        for(let i=0; i<=arr2.length; i++){
+            if(arr2[i]<min){
+               document.getElementById('minshow').innerHTML=arr2[i];
+            }
+        }
+    }
+</script>
+
+<!-- reverse an Array-->
+ <button type="submit" onclick="reverse()">Reverse an array</button>
+ <p id="revarr"></p>
+ <p id="revshow" onclick="showreverse()"></p>
+
+ <script>
+    let rev=[20, 30, 40, 50, 60, 70]
+
+    function reverse(){
+        document.getElementById('revarr').innerHTML=rev;
+        document.getElementById('revshow').innerHTML=`<button>Array reverse`  
+    }
+    function showreverse(){
+        document.getElementById('revshow').innerHTML=rev.reverse();
+    }
+ </script>
+  <!-- 8. Specific value existence in a given array-->
+   <button type="submit" onclick="existence()" >Specific value Existence</button>
+   <p id="arr3"></p>
+   <input id="value" oninput="findvalue()"></input>
+   <p id="showvalue"></p>
+
+   
+<script>
+    let array3=[5,30,10, 4, 50, 300,20]
+
+    function existence(){
+        document.getElementById('arr3').innerHTML=array3;
+        document.getElementById('value').innerHTML=`<input type='number' placeholder='enter a value' >`;
+    }
+
+    function findvalue(){
+        let value1=document.getElementById('value').value;
+        let number=parseInt(value1);
+
+        let found=false;
+
+        for(let i=0; i<=array3.length; i++){
+        if(array3[i]===number){
+            found=true;
+            break;
+           }
+     }
+     let resultText="";
+     if(value1===""){
+        resultText="";
+     }
+     else if(isNaN(number)){
+        resultText="enter a vlaid number";
+     }
+     else if(found){
+        resultText="exists"
+     }
+     else{
+        resultText="not exists"
+     }
+     document.getElementById('showvalue').innerHTML=resultText;
+    }
+</script>
+
+<!--- 9. Add a element using push-->
+<button onclick="adding()"> Add a element using push</button>
+<p id="showarray"></p>
+<p id="finaladd" oninput="added()"></p>
+<p id="changed"></p>
+
+<script>
+    let arrayy=[10,20,30,40,50]
+    function adding(){
+        document.getElementById('showarray').innerHTML=arrayy;
+        document.getElementById('finaladd').innerHTML=`<input type='number' placeholder='add a element at the end' >`
+    }
+    function added(){
+        const output=document.getElementById('finaladd').value;
+
+         for(let i=0; i<1; i++){
+            arrayy.push(output);
+            // if(array[i]==output){
+            //     document.getElementById('changed').innerHTML=arrayy.push(output);
+            //  }
+        }
+        document.getElementById('changed').innerHTML=`Array: [${arrayy}]`
+    } 
+         
+     
+</script>
+
+</body>
+</html>
