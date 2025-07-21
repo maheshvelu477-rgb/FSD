@@ -1,0 +1,45 @@
+ .invoice{
+  padding: 20px;
+  margin-left: 350px;
+ }
+ .company{
+   background-color: Green;
+   color: black;
+   display: flex;
+   justify-content: space-between;
+   width: 200%;
+  }
+  .company h1{
+    padding: 20px;
+  }
+ .bill-to h4{
+  background-color: green;
+ }
+ .details{
+  display: flex;
+  justify-content: space-between;
+  width: 200%;
+ }
+ table, th, td{
+  border: 2px solid black;
+  border-collapse: collapse;
+  margin-top: 50px;
+  }
+  th{
+    background-color: green;
+  }
+  input{
+    outline: none;
+    border: none;
+  }
+  .invo{
+    width: 200%;
+  }
+  .def{
+    height: 200px;
+    }
+  .footer{
+    display: flex;
+    justify-content: space-between;
+    width:  190%;
+  }
