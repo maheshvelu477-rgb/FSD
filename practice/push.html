@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Push and Pop</title>
+</head>
+<body>
+     
+
+<!-- Add element using push-->    
+     <h2> push the elements</h2>
+     <p id="array"></p>
+     <input type="text" id="inputValue" placeholder="Enter value">
+     <button onclick="pushValue()">Push</button>
+     <p>Updated array</p>
+     <p id="arrayDisplay">[]</p>
+
+     <script>
+        let myarray=[10,20,30];
+        document.getElementById('array').innerHTML=myarray
+
+        function pushValue(){
+            const input= document.getElementById('inputValue').value;
+            if(input.trim() !== ""){
+                myarray.push(input);
+                document.getElementById('arrayDisplay').textContent=JSON.stringify(myarray);
+                document.getElementById('inputValue').value="";
+            }
+            else{
+                alert ("please enter value");
+            }
+        }
+
+     </script>
+
+
+<!--- Remove element using POP  at the end of an Array-->
+
+
+
+
+      
+</body>
+</html>

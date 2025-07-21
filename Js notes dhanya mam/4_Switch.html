@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch Case</title>
+</head>
+<body>
+    <!-- SYNTAX
+        switch(expression){
+        case x:
+           code block 
+           break;
+        case y:
+           code block
+           break;
+        default:
+           code block
+        }    -->
+    <script>
+        // let day = parseInt(prompt("Enter a day of number (1-7)"));
+
+        // switch(day){
+        //     case 1:
+        //         day="Sunday";
+        //         break;
+        //     case 2:
+        //         day="Monday";
+        //         break; 
+        //     case 3:
+        //         day="Tuesday";
+        //         break;
+        //     case 4:
+        //         day="Wednesday";
+        //         break;
+        //     case 5:
+        //         day="Thursday";
+        //         break;
+        //     case 6: 
+        //         day="Friday";
+        //         break;
+        //     case 7:
+        //         day="Saturday";
+        //         break;
+        //      default:
+        //         day="Enter a valid number";                 
+        // }
+        //    document.write( day)
+
+    // Get 2 numbers and operator from an user and do the corresponding operation. Using switch case.
+    
+    // Expected output
+    // Enter a number:20
+    // Enter a number:30
+    // Enter the operator: +
+    // Result is : 50
+
+    let a =parseInt(prompt("enter a number"));
+    let b=parseInt(prompt("Enter a number"));
+    let c=prompt("enter a operator");
+
+    switch(true){
+        case c=='+':
+            let sum=a+b;
+            document.write(sum);
+            break;
+        case c=='-':
+            let sub=a-b;
+            document.write(sub);
+            break;
+        case c=='*':
+            let multi=a*b;
+            document.write(multi);
+            break;
+        case c=='/':
+            let divide=a/b;
+            document.write(divide);
+            break;            
+        default:
+            document.write("invalid");
+            break;
+    }
+    </script>
+</body>
+</html>
