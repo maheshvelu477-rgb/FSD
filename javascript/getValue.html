@@ -1,0 +1,74 @@
+getvalue
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetValue</title>
+</head>
+<body>   
+    <!-- <input id="fromcity" type="text" placeholder="enter city name">  -->
+        <input id="email" type="email" placeholder=" Email"> 
+
+    <button type="submit" onclick="getCityName()">Submit</button>
+
+    <ul id="citylist"></ul>
+
+    <!-- <li id="tocity"></li> -->
+
+    <script>
+        // function getCityName(){ // step 1: if we click the button, it should display the city names . So, first we call the function of the button.
+        //     cityname= document.getElementById('fromcity').value; // step 2: if we type any city name in the input box, we should get the value what we are typing in the input box. 
+        //     document.getElementById('tocity').innerHTML=cityname;// step 3: 3rd step we need to display the city names what we are typing once we clicked the button. 
+        //     document.getElementById('fromcity').value="";// step 4: after display, the city name should remove
+        // }
+         
+        //  function getCityName(){
+        //     cityname=document.getElementById('fromcity').value;
+ 
+        
+
+        //     if(cityname.trim() !==""){
+        //         //we can create a li in ul //
+        //          const li=document.createElement('li');
+        //          // again we retrive the citynames from list so
+        //          li.textContent=cityname;
+
+        
+
+
+        //          //appendChild : used to store entire details from start to end
+        //          document.getElementById('citylist').appendChild(li);
+
+        //          //instead if we used append("goat");.. only goat string will display
+        //         //  document.getElementById('citylist').append("goat");
+
+                 
+        //          //
+        //          document.getElementById('fromcity').value='';
+
+
+                 
+                    
+        //     }
+             
+
+            
+        //  }
+         function getCityName(){
+             email1=document.getElementById('email').value;
+
+          if(email1.trim() !==''){
+                const li=document.createElement('li');
+                li.textContent=email1;
+
+                document.getElementById('email').appendChild(li);
+                document.getElementById('email').value='';
+
+            }
+
+          }
+    </script>
+    
+</body>
+</html>

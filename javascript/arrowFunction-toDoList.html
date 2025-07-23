@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo</title>
+    <style>
+             #input,#add{
+              padding: 8px;
+              outline: none;
+ 
+             }
+             #add{
+                 background-color: thistle;
+                cursor: pointer;
+
+             }
+             #add:hover{
+                background-color: rgb(151, 61, 151);
+             }
+             .wrapper{
+                text-align: center;
+             }
+    </style>
+</head>
+<body>
+     <div class="wrapper">
+
+        <h2> Todo List using ()=> funtion</h2>
+        <h4>Single click (strike the word)</h4>
+        <h4>Double click delete the word</h4>
+        <input type="text" id="input">
+        <button id="add">ADD</button>
+        
+        <div id="todoList">
+
+        </div>
+
+     </div>
+
+     <script>
+        const input=document.getElementById('input');
+        const button=document.getElementById('add');
+        const todoList=document.getElementById('todoList');
+
+        let todos=[];
+        window.onload = () =>{
+            todos= JSON.parse(localStorage.getItem('todos')) || [];
+            todos.forEach(todo => addtodo(todo));
+        }
+        
+
+        button.addEventListener('click', ()=>{
+            todos.push(input.value);
+            localStorage.setItem('todos',JSON.stringify(todos));
+            addtodo(input.value);
+            input.value="";
+          })
+
+        function addtodo (todo){
+            const para= document.createElement('p')
+            para.innerText=todo;
+            todoList.appendChild(para);
+
+            // strike out the word when double click
+
+            para.addEventListener('click', ()=>{
+                para.style.textDecoration="line-through";
+            })
+            para.addEventListener('dblclick',()=>{
+                todoList.removeChild(para);
+                remove(todo);
+
+            });
+
+            
+            function remove(todo){
+                let index=todos.indexOf(todo);
+                if(index>-1){
+                    todos.splice(index,1);
+                }
+            }
+            localStorage.setItem('todos',JSON.stringify(todos));
+ 
+
+        }
+
+
+     </script>
+    
+
+</body>
+</html>

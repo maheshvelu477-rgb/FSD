@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      *{
+        color: black;
+      }
+      .container{
+        background-color: rgb(50, 73, 205);
+        padding: 30px;
+        max-width:max-content;
+        border: 2px solid black;
+       }
+       #label1,#label2,#label3,#label4,p{
+        font-size: 50px;
+       }
+       #addArray,#btn,#find,#indexPosition,#positionValue{
+        padding: 15px;
+        cursor: pointer;
+        background-color: rgba(50, 73, 205, 0.438);
+        border: 2px solid black;
+        border-radius: 5px;
+        transition: 1.5s ease;
+       }
+       #addArray:hover,#btn:hover,#find:hover,#indexPosition:hover,#positionValue:hover{
+        background-color: blue;
+       }
+       #input,#position,#typeValue{
+         padding: 15px;
+
+       }
+       
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+
+      <label id="label1" for="array">Original array: <span id="array"></span></label><br>
+
+      <label id="label2" for="changedArray">Updated array:<span id="changedArray">[]</span></label><br>
+
+      <label id="label3" for="addArray`">Add numbers: <input type="number" id="input" placeholder="Enter a number"><button id="addArray">Add</button></label><br>
+
+      <label id="label4" for="btn">Array length : <button id="btn">Click me</button></label>
+
+      <p> Find a value from the index position: <input placeholder="enter a number" type="number" id="position"><button id="find">Find</button></p>
+
+      <p>Total index position: <button id='indexPosition'>click me</button></p>
+
+      <p> Last postion of the value: <button id="positionValue">click me</button></p>
+    </div>
+
+    <script> 
+
+      let changedArray=document.getElementById("changedArray")
+      let addArray=document.getElementById("addArray")
+      let find=document.getElementById('find')
+      let indexPosition=document.getElementById('indexPosition')
+      let positionValue=document.getElementById('positionValue')
+
+
+       
+      let array=[2,4,6,7,8];
+
+      document.getElementById('array').innerHTML=array;
+
+    // add a number to an Array
+
+      addArray.addEventListener('click',()=>{
+      const input=document.getElementById('input').value
+
+        if( input.trim()!==""){
+           array.push(Number(input));
+           changedArray.innerHTML=array;
+           document.getElementById('input').value="";
+         }
+        else{
+          alert("Enter valid number")
+        }
+          
+      })
+
+     
+    // array length  
+
+    document.getElementById('btn').addEventListener('click',()=>{
+             document.getElementById('btn').innerHTML=array.length  
+ 
+    })
+
+
+    // Find a value using index position
+
+    let findPosition=document.getElementById('position')
+     
+     find.addEventListener('click',()=>{
+      const number=findPosition.value
+      if(number.trim() !==""){
+          find.innerHTML=`Here is the value of the selected index : ${array[number]}`;
+      }
+      else{
+        alert("enter a number")
+      }
+    });
+     
+    // Total index position of array
+
+    indexPosition.addEventListener('click',()=>{
+      indexPosition.innerHTML=array.length-1
+    })
+
+
+    // find a value of last index 
+     
+    positionValue.addEventListener('click',()=>{
+ 
+       positionValue.innerHTML=array[array.length-1]
+     })
+
+    // Array length
+    // function findKey(){
+    //     const keys=[10,20,30,40,50,60]
+    //     console.log(keys.length);        // 6 length of the value
+    //     console.log(keys[0]);            // 10  find a value from the index postion
+    //     console.log(keys.length-1);      // 5   total index position
+    //     console.log(keys[keys.length-1]) // 60   position of the value
+    // }
+    // findKey();
+
+
+    // for loop
+    // let val=[1,2,3,4,5,6,7,8,9,10]
+    // sum=0;
+    // for(let i=0; i<val.length; i++){
+    //     sum += val[i];
+    // }
+    // console.log(sum);
+
+    
+
+    // even or odd
+
+    //  let num=[1,2,3,4,5,6,7,8,9,10]
+    //  for(let i=0; i<num.length; i++){
+    //     if(num[i]%2==0){
+    //         console.log("Even number:" + num[i]);
+    //     }
+    //     else{
+    //         console.log("Odd number:" + num[i]);
+    //     }
+        
+
+    //  }
+    </script>
+</body>
+</html>
