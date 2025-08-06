@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+         body {
+               color: white;
+              font-family: Arial, sans-serif;
+              margin: 0;
+              background: linear-gradient(to right, blue, lightblue);
+            }
+            .navbar {
+              position: fixed;
+              top: 0;
+              z-index: 1000;
+              width: 100%;
+              background-color: rgba(0,0,0,0.5);
+            }
+            .navbar-brand { color: #66fcf1 !important; font-weight: bold; }
+            .nav-link { color: white !important; }
+            .search input {
+              background: transparent;
+              border: none;
+              border-bottom: 1px solid thistle;
+              outline: none;
+              color: white;
+              margin-left: 8px;
+            }
+            .search input::placeholder { color: rgba(128,128,128,0.7); }
+
+     /* input { display: block; width: 300px; margin-bottom: 10px; padding: 10px; font-size: 16px; } */
+    .error { color: red; font-size: 14px; display: none; margin-top: -8px; margin-bottom: 10px; }
+    .valid { border: 2px solid green; }
+    .invalid { border: 2px solid red; }
+
+    #signupForm{
+         max-width: fit-content;
+                background-color: rgba(11, 59, 101, 0.234);
+                margin: 200px auto ;
+                padding: 30px;
+                border-radius: 10PX;
+    }
+    input{
+                width: 330px;
+                border: none;
+                outline: none;
+                padding: 10px;
+                background-color: transparent;
+                color: aliceblue;
+                box-shadow: 0px 2px 4px gray;
+                border-radius: 5px;
+                transition: transform 0.3s;
+    }
+    input:hover{
+                transform: scale(1.1);
+
+             }
+              button{
+                margin: auto;
+                color: antiquewhite;
+                padding: 10px 20px;
+                width:200px;
+                background-color: blueviolet;
+                border-radius: 10px;
+              }
+              input::placeholder{
+                color: rgba(143, 140, 140, 0.812);
+                }
+    </style>
+</head>
+<body>
+     <nav class="navbar navbar-expand-lg navbar-dark px-4">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">MOVIESTAN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navCollapse">
+              <ul class="navbar-nav me-auto ms-5">
+                <li class="nav-item ms-3"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="#">TV Shows</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="movies.html">Movies</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="mylist.html">My List</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="#">Series</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="#">Blog</a></li>
+              </ul>
+              <div class="d-flex align-items-center search">
+                <i class="fa fa-search text-secondary"></i>
+                <input type="text" placeholder="Search for Movies..." class="searchValue">
+
+                 <div id="searchResults"></div>
+                  <div id="movieDetails"></div>
+ 
+                <i class="fa fa-bell fa-lg text-light">
+                  <span class="badge rounded-pill bg-danger">3</span>
+                </i>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <form id="signupForm" novalidate>
+    <label class="d-block">Name</label><br>
+    <input class="d-block" type="text" id="name" placeholder="Enter your Name"/><br>
+    <div class="error d-block" id="nameError">Name must be at least 3 letters (only alphabets).</div>
+
+    <label class="d-block">Email</label><br>
+    <input class="d-block" type="email" id="email" placeholder="Enter your Email" /><br>
+    <div class="error d-block" id="emailError">Enter a valid email address.</div>
+
+    <label class="d-block">Password</label><br>
+    <input class="d-block" type="password" id="password" placeholder="Enter your Password" /><br>
+    <div class="error d-block" id="passwordError">Password must be 8+ characters with a number and uppercase.</div>
+
+    <label class="d-block">Confirm Password</label>
+    <input class="d-block" type="password" id="confirmPassword" placeholder="Confirm your password"/><br>
+    <div class="error d-block" id="confirmPasswordError">Passwords do not match.</div>
+
+    <button type="submit" class=" d-block" id="button">SignUp</button><br><br>
+        
+    <p class="d-block text-center">Do you have an already Account? <a href="login.html">Login</a></p>
+   </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+     const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmPasswordError = document.getElementById("confirmPasswordError");
+
+    // Regex patterns
+    const nameRegex = /^[a-zA-Z]{3,}$/;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+    const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    // Real-time validation
+    nameInput.addEventListener("input", () => {
+      validateField(nameInput, nameRegex.test(nameInput.value), nameError);
+    });
+
+    emailInput.addEventListener("input", () => {
+      validateField(emailInput, emailRegex.test(emailInput.value), emailError);
+    });
+
+    passwordInput.addEventListener("input", () => {
+      validateField(passwordInput, passwordRegex.test(passwordInput.value), passwordError);
+      checkPasswordMatch();
+    });
+
+    confirmPasswordInput.addEventListener("input", checkPasswordMatch);
+
+    function checkPasswordMatch() {
+      const match = passwordInput.value === confirmPasswordInput.value && confirmPasswordInput.value !== '';
+      validateField(confirmPasswordInput, match, confirmPasswordError);
+    }
+
+    function validateField(input, isValid, errorElement) {
+      if (isValid) {
+        input.classList.add("valid");
+        input.classList.remove("invalid");
+        errorElement.style.display = "none";
+      } else {
+        input.classList.remove("valid");
+        input.classList.add("invalid");
+        errorElement.style.display = "block";
+      }
+    }
+
+    // Prevent form submit if invalid
+    document.getElementById("signupForm").addEventListener("submit", function (e) {
+  e.preventDefault(); // prevent default form action
+
+  if (
+    !nameRegex.test(nameInput.value) ||
+    !emailRegex.test(emailInput.value) ||
+    !passwordRegex.test(passwordInput.value) ||
+    passwordInput.value !== confirmPasswordInput.value
+  ) {
+    alert("Please fix validation errors before submitting.");    
+  } else {
+    // Save data to localStorage
+    const userData = {
+      name: nameInput.value,
+      email: emailInput.value,
+      password: passwordInput.value,
+    };
+
+    localStorage.setItem("user", JSON.stringify(userData));
+
+    alert("Sign Up successful!");
+    window.location.href = "index.html"; // or to login.html
+  }
+});
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "cli-color": "^2.0.4",
+    "figlet": "^1.8.2",
+    "upper-case": "^2.0.2"
+  },
+  "name": "node-js",
+  "version": "1.0.0",
+  "main": "1_sample.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Uma",
+  "license": "ISC",
+  "description": ""
+}

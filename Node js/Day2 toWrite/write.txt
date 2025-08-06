@@ -1,0 +1,1 @@
+Here, we can write the notes what we want to create or write in the text file. It can overwrite the exist file. Don't need to create a file

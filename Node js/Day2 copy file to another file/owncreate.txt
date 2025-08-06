@@ -1,0 +1,3 @@
+first step => read the created file
+2. copy the content to the destination file
+3.don't need to create a destination file. it will automatically generated after the run the main.js(copy.js).

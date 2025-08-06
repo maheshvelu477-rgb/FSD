@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -60,90 +60,60 @@
   </script>
 
 </body>
-</html>
- <h1>Action Movies</h1>
+</html> -->
+ <!-- <h1>Action Movies</h1>
   https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=28
   <div id="action" class="grid"></div>
 
-  <h1>Adventure Movies</h1>
+  <h1>Adventure Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=12 -->
-    <div id="adventure" class="grid"></div>
+    <!-- <div id="adventure" class="grid"></div> -->
 
-  <h1>Animation Movie</h1>
+  <!-- <h1>Animation Movie</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=16 -->
-  <div id="animation" class="grid"></div>
+  <!-- <div id="animation" class="grid"></div> -->
 
-  <h1>Comedy Movies</h1>
+  <!-- <h1>Comedy Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=35 -->
-  <div id="comedy" class="grid"></div>
+  <!-- <div id="comedy" class="grid"></div> -->
 
-  <h1>Crime Movies</h1>
+  <!-- <h1>Crime Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=80 -->
-  <div id="crime" class="grid"></div>
+  <!-- <div id="crime" class="grid"></div> -->
 
-  <h1>Documentary Movies</h1>
+  <!-- <h1>Documentary Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=99 -->
-  <div id="documentary" class="grid"></div>
+  <!-- <div id="documentary" class="grid"></div> -->
 
-  <h1>Drama Movies</h1>
+  <!-- <h1>Drama Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=18 -->
-  <div id="drama" class="grid"></div>
+  <!-- <div id="drama" class="grid"></div> -->
 
-  <h1>Family Movies</h1>
+  <!-- <h1>Family Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=10751 -->
-  <div id="family" class="grid"></div>
+  <!-- <div id="family" class="grid"></div> -->
 
-  <h1>Fantacy Movies</h1>
+  <!-- <h1>Fantacy Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=14 -->
-  <div id="fantacy" class="grid"></div>
+  <!-- <div id="fantacy" class="grid"></div> -->
 
-  <h1>History Movies</h1>
+  <!-- <h1>History Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=36 -->
-  <div id="history" class="grid"></div>
+  <!-- <div id="history" class="grid"></div> -->
 
-    <h1>Mystery Movies</h1>
+    <!-- <h1>Mystery Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=9648 -->
-  <div id="mystery" class="grid"></div>
+  <!-- <div id="mystery" class="grid"></div> -->
   
-    <h1>Science Fiction Movies</h1>
+    <!-- <h1>Science Fiction Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=878 -->
-  <div id="science" class="grid"></div>
+  <!-- <div id="science" class="grid"></div> -->
 
-    <h1>Thriller Movies</h1>
+    <!-- <h1>Thriller Movies</h1> -->
   <!-- https://api.themoviedb.org/3/discover/movie?api_key=e095a32438bac8a822784d1e3ebf58d4&with_companies=2&with_genres=53 -->
-  <div id="thriller" class="grid"></div>
+  <!-- <div id="thriller" class="grid"></div> -->
 
 
-  document.getElementById("genreSelect").addEventListener("change", function () {
-
- const apiKey = "e095a32438bac8a822784d1e3ebf58d4";
-const genreId = this.value;
-const API_URL = `https://api.themoviedb.org/3/discover/movie?api_key=${apiKey}&with_companies=2&with_genres=${genreId}`;
-const IMG_PATH = "https://image.tmdb.org/t/p/w500";
-
-//  Ask for the server to give you some data 
-// data it gives  you comes in a raw format, not ready to use
-fetch(API_URL)   
-  .then(response => response.json())                      // reply from server  into a real usable data (like a JavaScript Object (key:values)or array e.g { "title":"Frozen", "rating": 4.5})
-  .then(data => {                                         // this data is actual movie data you got from API
-    const moviesDiv = document.getElementById("movies");  // find the HTML Element that has ID ("movies") and Stored it in a variable (moviesDiv)
-    data.results.forEach(movie => {                       // data.results means=> The list of all movies from the API,, forEach() means => Go through each movie, one at a time,, movie=> means  ===> For each movie do something( show data)
-       const div = document.createElement("div");         // create a new Empty div
-      div.className = "movie";                            // give the classname 
-
-      div.innerHTML = `                                   
-        <img src="${IMG_PATH + movie.poster_path}" alt="${movie.title}">
-        <div class="overview">
-          <h3>${movie.title}</h3>
-          <p>${movie.overview || "No description available."}</p>
-        </div>                                          
-      `;                                                     // we can display the details want we want 
-
-      moviesDiv.appendChild(div);
-    });
-  })
-  .catch(err => {
-    console.error("Error fetching movies:", err);
-  });
-
-});
+ 
+  
+  

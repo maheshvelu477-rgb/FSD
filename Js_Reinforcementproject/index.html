@@ -1,0 +1,396 @@
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+          <title>Moviestan - Home</title>
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+          <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+          <style>
+            body {
+               color: white;
+              font-family: Arial, sans-serif;
+              margin: 0;
+            }
+            .navbar {
+              position: fixed;
+              top: 0;
+              z-index: 1000;
+              width: 100%;
+              background-color: rgba(0,0,0,0.5);
+            }
+            .navbar-brand { color: #66fcf1 !important; font-weight: bold; }
+            .nav-link { color: white !important; }
+            .search input {
+              background: transparent;
+              border: none;
+              border-bottom: 1px solid thistle;
+              outline: none;
+              color: white;
+              margin-left: 8px;
+            }
+            .search input::placeholder { color: rgba(128,128,128,0.7); }
+
+            .hero-banner {
+              position: sticky;
+              top: 0;
+              height: 100vh;
+              overflow: hidden;
+              z-index: 0;
+            }
+
+            .carousel-item img {
+              object-fit: cover;
+              height: 100vh;
+              box-shadow: 0px 15px 40px rgba(5,5,5,0.9);
+            }
+
+            .carousel-item .overlay {
+              position: absolute;
+              top: 0; left: 0;
+              width: 100%; height: 100%;
+              background: linear-gradient(to top right, rgba(0,0,0,0.88) 30%, rgba(0,0,0,0.2) 70%);
+            }
+
+            .hero-content {
+              position: absolute;
+              bottom: 30px;
+              left: 40px;
+              max-width: 600px;
+              margin-left: 200px;
+            }
+
+            .hero-content h1 { font-size: 3rem; }
+            .badge { margin-right: 8px; }
+            .fa-bell { 
+              position: relative; 
+              margin-left: 15px; }
+            .fa-bell .badge { 
+              position: absolute; 
+              transform: translate(-20px,-20px); }
+
+            .video-preview {
+              position: absolute;
+              top: 0;
+              left: 0;
+              height: 100%;
+              width: 100%;
+              z-index: 10;
+            }
+            .video-frame {
+              width: 100%;
+              height: 100%;
+              pointer-events: none;
+            }
+            .mute-btn {
+              z-index: 999;
+            }
+            .slide-video {
+              position: absolute;
+              top: 0; left: 0;
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              z-index: 0;
+            }
+
+            .carousel-item {
+              position: relative;
+            }
+
+            .mute-toggle {
+              position: absolute;
+              bottom: 20px;
+              right: 30px;
+              z-index: 2;
+              background: rgba(0, 0, 0, 0.6);
+              border: none;
+              color: white;
+              padding: 5px 12px;
+              cursor: pointer;
+              display: none;
+            }
+
+            /* Hide video by default */
+            .carousel-item video {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              position: absolute;
+              top: 0;
+              left: 0;
+              display: none;
+            }
+          </style>
+        </head>
+        <body>
+
+        <nav class="navbar navbar-expand-lg navbar-dark px-4">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">MOVIESTAN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navCollapse">
+              <ul class="navbar-nav me-auto ms-5">
+                <li class="nav-item ms-3"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="#">TV Shows</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="movies.html">Movies</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="mylist.html">My List</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="#">Series</a></li>
+                <li class="nav-item ms-3"><a class="nav-link" href="#">Blog</a></li>
+                <li class="nav-item ms-3" id="loginLink"><a class="nav-link" href="login.html">Login</a></li>
+<li class="nav-item ms-3" id="userGreeting" style="display: none; color: white; font-weight: bold;"></li>
+<li class="nav-item ms-3" id="logoutLink" style="display: none;">
+  <a class="nav-link" href="#">Logout</a>
+</li>
+              </ul>
+              <div class="d-flex align-items-center search">
+                <i class="fa fa-search text-secondary"></i>
+                <input type="text" placeholder="Search for Movies..." class="searchValue">
+
+                 <div id="searchResults"></div>
+                  <div id="movieDetails"></div>
+ 
+                <i class="fa fa-bell fa-lg text-light">
+                  <span class="badge rounded-pill bg-danger">3</span>
+                </i>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Carousel -->
+        <div id="movieCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="1000">
+          <div class="carousel-inner">
+
+            <!-- The Ring -->
+            <div class="carousel-item active">
+              <div class="overlay"></div>
+              <img src="https://i.pinimg.com/1200x/30/a8/69/30a869caec21e02ececefc9356ff57b8.jpg" class="d-block w-100 slide-img" alt="The Ring">
+              <video class="slide-video" muted loop>
+                <source src="Videos/Ring.MP4" type="video/mp4"/>
+              </video>
+              <button class="mute-toggle">Unmute</button>
+
+              <div class="hero-content">
+                <h1>The Ring</h1>
+                <p><i class="fa fa-star"></i> IMDB: 7.4 &nbsp; <i class="fa fa-clock-o"></i> DURATION: 1H 58M &nbsp; <i class="fa fa-calendar"></i> YEAR: 2020</p>
+                <span class="badge bg-secondary">Crime</span><span class="badge bg-secondary">Drama</span><span class="badge bg-secondary">Mystery</span>
+                <div class="mt-3">
+                  <button class="btn btn-outline-light me-2">▶ Watch Trailer</button>
+                   <button class="btn btn-outline-info add-to-list"  type="button" onclick='addToMyList({id:"001", title:"The Ring", image:"The Ring.jpg", video:"Videos/Avatar.MP4"})'
+                    data-title="The Ring"
+                    data-image="https://i.pinimg.com/1200x/30/a8/69/30a869caec21e02ececefc9356ff57b8.jpg"
+                    data-video="Videos/Ring.MP4">
+                    + Add to List
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Eleven -->
+            <div class="carousel-item">
+              <div class="overlay"></div>
+              <img src="https://img.airtel.tv/unsafe/fit-in/1600x0/filters:format(webp)/https://xstreamcp-assets-msp.streamready.in/assets/LIONSGATEPLAY/MOVIE/6853ebfe8cb6523d6425a90f/images/LANDSCAPE_169/ELEVENY2025MTA-airtel-cover-poster-1923X1082.jpg" class="d-block w-100 slide-img" alt="Eleven">
+              <video class="slide-video" muted loop>
+                <source src="Videos/Eleven.mp4" type="video/mp4"/>
+              </video>
+              <button class="mute-toggle">Unmute</button>
+
+              <div class="hero-content">
+                <h1>Eleven</h1>
+                <p><i class="fa fa-star"></i> IMDB: 7.4 &nbsp; <i class="fa fa-clock-o"></i> DURATION: 1H 58M &nbsp; <i class="fa fa-calendar"></i> YEAR: 2020</p>
+                <span class="badge bg-secondary">Crime</span><span class="badge bg-secondary">Drama</span><span class="badge bg-secondary">Mystery</span>
+                <div class="mt-3">
+                  <button class="btn btn-outline-light me-2">▶ Watch Trailer</button>
+                  <button  class="btn btn-outline-info add-to-list" type="button" onclick='addToMyList({id:"001", title:"Eleven", image:"Eleven.jpg", video:"Videos/Eleven.MP4"})'
+                    data-title="Eleven"
+                    data-image="https://img.airtel.tv/unsafe/fit-in/1600x0/filters:format(webp)/https://xstreamcp-assets-msp.streamready.in/assets/LIONSGATEPLAY/MOVIE/6853ebfe8cb6523d6425a90f/images/LANDSCAPE_169/ELEVENY2025MTA-airtel-cover-poster-1923X1082.jpg"
+                    data-video="Videos/Eleven.MP4">
+                    + Add to List
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Avatar -->
+            <div class="carousel-item">
+              <div class="overlay"></div>
+              <img src="https://i.pinimg.com/1200x/71/6a/37/716a3762af41807618c7f02cda9d6d9b.jpg" class="d-block w-100 slide-img" alt="Avatar">
+              <video class="slide-video" muted loop>
+                <source src="Videos/Avatar.MP4" type="video/mp4"/>
+              </video>
+              <button class="mute-toggle">Unmute</button>
+
+              <div class="hero-content">
+                <h1>Avatar</h1>
+                <p><i class="fa fa-star"></i> IMDB: 7.4 &nbsp; <i class="fa fa-clock-o"></i> DURATION: 1H 58M &nbsp; <i class="fa fa-calendar"></i> YEAR: 2020</p>
+                <span class="badge bg-secondary">Crime</span><span class="badge bg-secondary">Drama</span><span class="badge bg-secondary">Mystery</span>
+                <div class="mt-3">
+                  <button class="btn btn-outline-light me-2">▶ Watch Trailer</button>
+                  <button class="btn btn-outline-info add-to-list" type="button" onclick='addToMyList({id:"001", title:"Avatar", image:"Avatar.jpg", video:"Videos/Avatar.MP4"})'
+                    data-title="Avatar"
+                    data-image="https://i.pinimg.com/1200x/71/6a/37/716a3762af41807618c7f02cda9d6d9b.jpg"
+                    data-video="Videos/Avatar.MP4">
+                    + Add to List
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+
+          
+          // Hover play/pause video
+          document.querySelectorAll('.carousel-item').forEach(slide => {
+            const img = slide.querySelector('img.slide-img');
+            const video = slide.querySelector('video.slide-video');
+
+            slide.addEventListener('mouseenter', () => {
+              if(video) {
+                img.style.display = 'none';
+                video.style.display = 'block';
+                video.play();
+              }
+            });
+
+            slide.addEventListener('mouseleave', () => {
+              if(video) {
+                video.pause();
+                video.currentTime = 0;
+                video.style.display = 'none';
+                img.style.display = 'block';
+              }
+            });
+          });
+
+          // Add to List button functionality
+          document.addEventListener('DOMContentLoaded', function() {
+          // Get all buttons with class "add-to-list"
+          var buttons = document.querySelectorAll('.add-to-list');
+
+          // For each button, add a click event listener
+          buttons.forEach(function(button) {
+            button.addEventListener('click', function() {
+              // Create a movie object from data attributes
+              alert("Login")
+              window.location.href="login.html";
+              // var movie = {
+              //   title: button.getAttribute('data-title'),
+              //   image: button.getAttribute('data-image'),
+              //   video: button.getAttribute('data-video')
+              // };
+
+              // Save this movie as an array with one movie in localStorage
+        let currentList = JSON.parse(localStorage.getItem('myMovieList')) || [];
+        const exists = currentList.some(m => m.title === movie.title);
+        if (!exists) {
+          currentList.push(movie);
+        }localStorage.setItem('myMovieList', JSON.stringify(currentList));
+
+              // Redirect to mylist.html page
+              window.location.href = 'mylist.html';
+            });
+          });
+        });
+        
+  try {
+    const movieData = [
+      { title: "The Ring", year: 2020, imdb: 7.4, genre: ["Crime", "Drama"], description: "A cursed videotape..." },
+      { title: "Eleven", year: 2025, imdb: 7.9, genre: ["Thriller", "Sci-Fi"], description: "A mysterious girl..." },
+      { title: "Avatar", year: 2020, imdb: 8.1, genre: ["Action", "Adventure"], description: "An epic alien world..." }
+    ];
+
+    const input = document.querySelector('.searchValue');
+    const resultsDiv = document.getElementById('searchResults');
+    const detailsDiv = document.getElementById('movieDetails');
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        const keyword = input.value.toLowerCase();
+        const filtered = movieData.filter(m => m.title.toLowerCase().includes(keyword));
+
+        resultsDiv.innerHTML = '';
+        detailsDiv.innerHTML = '';
+
+        if (filtered.length === 0) {
+          resultsDiv.innerHTML = '<p>No movies found.</p>';
+          return;
+        }
+
+        filtered.forEach(movie => {
+          const movieItem = document.createElement('p');
+          movieItem.innerHTML = `<a href="#" id="ab" class="text-primary">${movie.title}</a>`;
+          movieItem.querySelector('a').addEventListener('click', function (e) {
+            e.preventDefault();
+            detailsDiv.innerHTML = `${movie.title}
+               
+            `;
+          });
+          resultsDiv.appendChild(movieItem);
+        });
+      }
+    });
+    
+  } catch (error) {
+    console.error("Error in search script:", error);
+  }
+
+
+  // Check login status
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const userName = localStorage.getItem("userName");
+
+  const loginLink = document.getElementById("loginLink");
+  const userGreeting = document.getElementById("userGreeting");
+  const logoutLink = document.getElementById("logoutLink");
+
+  if (isLoggedIn === "true" && userName) {
+    loginLink.style.display = "none";
+    userGreeting.style.display = "block";
+    logoutLink.style.display = "block";
+    userGreeting.textContent = "Hi, " + userName + "!";
+  }
+
+  // Logout functionality
+  logoutLink.addEventListener("click", function () {
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("userName");
+    alert("Logged out successfully!");
+    window.location.reload(); // Refresh the page
+  });
+
+
+    function addToMyList(movie) {
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+      alert("Please login first.");
+      return;
+    }
+
+    const myListKey = `user_mylist_${user.email}`;
+    const currentList = JSON.parse(localStorage.getItem(myListKey)) || [];
+
+    // Check if movie already in list
+    if (currentList.find(m => m.id === movie.id)) {
+      alert("Movie already in your list!");
+      return;
+    }
+
+    currentList.push(movie);
+    localStorage.setItem(myListKey, JSON.stringify(currentList));
+    alert(`Added "${movie.title}" to your list!`);
+  }
+
+
+        </script>
+
+  </body>
+</html>
